@@ -1,64 +1,643 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ECOVIA | منصة الاستدامة</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afaq Government University — Data Governance Dashboard (Level 3 Activation)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --teal: #00665E;
+      --teal-dark: #004B45;
+      --teal-light: #EBF3F2;
+      --gold: #B5945B;
+      --gold-light: #F7F2E9;
+      --bg: #F4F7F7;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      color: #FFFFFF;
+      padding: 1.5rem 2rem;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-title h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-title p {
+      font-size: 0.9rem;
+      color: #D1EAE8;
+      margin-top: 0.25rem;
+    }
+
+    .badge-level {
+      background-color: var(--gold);
+      color: #FFFFFF;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* KPI Cards Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      transition: transform 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .kpi-card.gold-accent {
+      border-top-color: var(--gold);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 0.35rem 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-pill {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+
+    /* Charts Section */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      font-size: 1.05rem;
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .panel-header span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 270px;
+      width: 100%;
+    }
+
+    /* Domains Grid */
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .domain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+
+    .domain-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .domain-code {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .domain-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .domain-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .domain-meta strong {
+      color: var(--text);
+    }
+
+    /* Interactive Issue Log Table */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      text-align: left;
+      padding: 0.75rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--teal);
+    }
+
+    td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background-color: #F9FBFB;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 600px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .domains-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="التنقل الرئيسي">
-      <a class="brand" href="#" aria-label="الصفحة الرئيسية"><span class="brand-mark">◒</span><span>ECOVIA<small>منصة الاستدامة</small></span></a>
-      <nav>
-        <button class="nav-link active" data-view="overview"><span>◫</span> لوحة التحكم</button>
-        <button class="nav-link" data-view="reports"><span>⌖</span> البلاغات البيئية</button>
-        <button class="nav-link" data-view="loop"><span>↻</span> ECOLOOP</button>
-        <button class="nav-link" data-view="initiatives"><span>✦</span> المبادرات</button>
-        <button class="nav-link" data-view="marketplace"><span>▦</span> السوق الأخضر</button>
-        <button class="nav-link" data-view="insights"><span>◔</span> التقارير والتحليلات</button>
-      </nav>
-      <div class="sidebar-bottom"><button class="nav-link" data-view="settings"><span>⚙</span> الإعدادات</button><button class="nav-link signout"><span>↪</span> تسجيل الخروج</button></div>
-    </aside>
 
-    <main>
-      <header class="topbar">
-        <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
-        <div class="page-heading"><p id="eyebrow">نظرة عامة</p><h1 id="page-title">مرحبًا، سارة</h1></div>
-        <div class="top-actions"><button class="icon-button" id="notification" aria-label="الإشعارات">♧<i></i></button><button class="profile" data-view="settings"><span class="avatar">س</span><span><b>سارة العتيبي</b><small>أخصائية بيئية</small></span><em>⌄</em></button></div>
-      </header>
-
-      <section id="overview" class="view active">
-        <div class="hero"><div><span class="eyebrow">أثرُك هذا الشهر</span><h2>نصنع فرقًا أخضر، معًا.</h2><p>تابعي أثر مساهماتك وتقدّم مجتمعك نحو بيئة أنظف.</p><button class="primary" data-view="reports">إضافة بلاغ <span>←</span></button></div><div class="hero-orbit"><div class="ring ring-1"></div><div class="ring ring-2"></div><div class="earth">♻</div><span class="leaf leaf-a">●</span><span class="leaf leaf-b">●</span></div></div>
-        <section class="metrics" aria-label="إحصاءات الأداء">
-          <article><span class="metric-icon mint">♻</span><div><strong>1,248 كجم</strong><small>نفايات تم تحويلها</small><b class="up">↑ 12.5%</b></div></article>
-          <article><span class="metric-icon blue">◉</span><div><strong>86%</strong><small>معدل إتمام البلاغات</small><b class="up">↑ 4.2%</b></div></article>
-          <article><span class="metric-icon amber">✦</span><div><strong>3,640</strong><small>نقاط الأثر المكتسبة</small><b class="up">↑ 18.0%</b></div></article>
-          <article><span class="metric-icon violet">♧</span><div><strong>27</strong><small>مبادرات نشطة</small><b class="neutral">هذا الشهر</b></div></article>
-        </section>
-        <section class="dashboard-grid">
-          <article class="card chart-card"><div class="card-title"><div><h3>أداء تحويل النفايات</h3><p>آخر 6 أشهر</p></div><button class="select">2026 ⌄</button></div><div class="chart"><div class="bars"><i style="height:37%"></i><i style="height:49%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:84%"></i></div><div class="chart-labels"><span>أبريل</span><span>مايو</span><span>يونيو</span><span>يوليو</span><span>أغسطس</span><span>سبتمبر</span></div></div><div class="chart-key"><span><i class="key-dot"></i> الكمية المحوّلة (كجم)</span><b>+24% مقارنة بالفترة السابقة</b></div></article>
-          <article class="card impact"><div class="card-title"><div><h3>بصمتك الإيجابية</h3><p>أثر مساهماتك منذ الانضمام</p></div></div><div class="impact-content"><div class="impact-ring"><span>78<small>%</small></span></div><div><p><b>أنتِ ضمن أفضل 22%</b><br>من أفراد مجتمع ECOVIA</p><ul><li>خفض 680 كجم من الانبعاثات</li><li>مكافئ لزراعة 31 شجرة</li></ul></div></div></article>
-          <article class="card activity"><div class="card-title"><div><h3>آخر النشاطات</h3><p>تابعي حالة مساهماتك</p></div><button class="text-btn" data-view="reports">عرض الكل</button></div><div class="activity-item"><span class="activity-icon">♻</span><div><b>تم استلام بلاغك</b><p>نفايات بلاستيكية - حي النخيل</p></div><time>منذ ساعتين</time></div><div class="activity-item"><span class="activity-icon blue">✦</span><div><b>اكتسبتِ 120 نقطة</b><p>للمشاركة في مبادرة شواطئنا أنظف</p></div><time>أمس</time></div><div class="activity-item"><span class="activity-icon amber">◎</span><div><b>تمت معالجة بلاغك</b><p>مخلفات إنشائية - طريق المطار</p></div><time>منذ 3 أيام</time></div></article>
-          <article class="card map-card"><div class="card-title"><div><h3>خريطة الأثر</h3><p>البلاغات والمبادرات حولك</p></div><button class="text-btn" data-view="reports">استكشاف الخريطة</button></div><div class="fake-map"><span class="pin p1">●</span><span class="pin p2">●</span><span class="pin p3">●</span><span class="pin p4">●</span><div class="map-label">الرياض <small>8 نشاطات قريبة منك</small></div></div></article>
-        </section>
-      </section>
-
-      <section id="reports" class="view"><div class="section-head"><div><h2>البلاغات البيئية</h2><p>سجّل بلاغًا وتابع رحلة معالجته بشفافية.</p></div><button class="primary" id="open-report">+ بلاغ جديد</button></div><div class="report-layout"><article class="card filters"><h3>حالة البلاغات</h3><button class="filter active">الكل <b>12</b></button><button class="filter">قيد المراجعة <b>3</b></button><button class="filter">قيد المعالجة <b>4</b></button><button class="filter">مكتمل <b>5</b></button></article><article class="card report-table"><div class="table-row table-head"><span>رقم البلاغ</span><span>النوع والموقع</span><span>الحالة</span><span>التاريخ</span></div><div class="table-row"><span>#EV-2048</span><span><b>نفايات بلاستيكية</b><small>حي النخيل، الرياض</small></span><span class="status progress">قيد المعالجة</span><span>19 سبتمبر</span></div><div class="table-row"><span>#EV-2031</span><span><b>مخلفات إنشائية</b><small>طريق المطار، الرياض</small></span><span class="status review">قيد المراجعة</span><span>17 سبتمبر</span></div><div class="table-row"><span>#EV-2017</span><span><b>تسرب مياه</b><small>حي الندى، الرياض</small></span><span class="status done">مكتمل</span><span>12 سبتمبر</span></div><div class="table-row"><span>#EV-1995</span><span><b>حاوية ممتلئة</b><small>حي الصحافة، الرياض</small></span><span class="status done">مكتمل</span><span>08 سبتمبر</span></div></article></div></section>
-
-      <section id="loop" class="view"><div class="section-head"><div><h2>دورة ECOLOOP</h2><p>رحلة موثقة لتحويل المخلفات إلى قيمة مستدامة.</p></div></div><div class="loop-steps"><article class="loop-step active"><span>01</span><b>التوليد والفرز</b><p>تصنيف النفايات عند المصدر</p></article><i>←</i><article class="loop-step active"><span>02</span><b>الجمع والنقل</b><p>تجميع ذكي وتتبع مباشر</p></article><i>←</i><article class="loop-step active"><span>03</span><b>المعالجة</b><p>فرز وإعادة تدوير</p></article><i>←</i><article class="loop-step"><span>04</span><b>القيمة الجديدة</b><p>موارد ومنتجات مستدامة</p></article></div><div class="card material-flow"><div><span class="eyebrow">دفعة قيد التتبع</span><h3>بلاستيك قابل لإعادة التدوير</h3><p>دفعة #PL-8291 · 240 كجم</p><div class="progress-line"><i></i></div><small>تم الوصول إلى مرحلة المعالجة</small></div><div class="flow-stats"><span><b>98%</b> نسبة الفرز</span><span><b>120 كجم</b> أُعيد تدويره</span></div></div></section>
-
-      <section id="initiatives" class="view"><div class="section-head"><div><h2>المبادرات المجتمعية</h2><p>ساهم في برامج تصنع أثرًا بيئيًا ملموسًا.</p></div><button class="primary">+ إنشاء مبادرة</button></div><div class="initiative-grid"><article class="initiative-card sea"><span>◌</span><small>تنظيف الشواطئ</small><h3>شواطئنا أنظف</h3><p>معًا للحفاظ على الشواطئ نظيفة وآمنة.</p><div><b>1,280 مشاركًا</b><button>انضم الآن</button></div></article><article class="initiative-card forest"><span>♧</span><small>تشجير المدن</small><h3>مليون شجرة</h3><p>لنجعل مدننا أكثر خضرة واستدامة.</p><div><b>846 مشاركًا</b><button>انضم الآن</button></div></article><article class="initiative-card sun"><span>☀</span><small>توعية مدرسية</small><h3>مدرستي خضراء</h3><p>نغرس الوعي البيئي في جيل المستقبل.</p><div><b>52 مدرسة</b><button>التفاصيل</button></div></article></div></section>
-
-      <section id="marketplace" class="view"><div class="section-head"><div><h2>السوق الأخضر</h2><p>فرص موثوقة للمواد المعاد تدويرها والخدمات البيئية.</p></div><button class="primary">+ إضافة عرض</button></div><div class="market-grid"><article class="card product"><span class="product-image">♻</span><small>مواد معاد تدويرها</small><h3>حبيبات بلاستيك PET</h3><p>الكمية المتاحة: 2.5 طن</p><div><b>1,850 ر.س/طن</b><button>طلب عرض</button></div></article><article class="card product"><span class="product-image paper">▤</span><small>مواد معاد تدويرها</small><h3>ورق وكرتون مكبوس</h3><p>الكمية المتاحة: 1.8 طن</p><div><b>460 ر.س/طن</b><button>طلب عرض</button></div></article><article class="card product"><span class="product-image metal">◈</span><small>خدمات بيئية</small><h3>خدمة جمع وفرز</h3><p>متاحة للمنشآت في الرياض</p><div><b>ابتداءً من 300 ر.س</b><button>تواصل</button></div></article></div></section>
-
-      <section id="insights" class="view"><div class="section-head"><div><h2>التقارير والتحليلات</h2><p>بيانات عملية لقرارات بيئية أدق.</p></div><button class="primary">تصدير التقرير ↓</button></div><div class="insight-grid"><article class="card"><h3>توزيع المواد</h3><div class="donut"><b>1,248<small>كجم</small></b></div><div class="legend"><span><i class="l1"></i> بلاستيك 46%</span><span><i class="l2"></i> ورق 28%</span><span><i class="l3"></i> معادن 16%</span><span><i class="l4"></i> أخرى 10%</span></div></article><article class="card"><h3>مؤشر الالتزام التشغيلي</h3><div class="score"><span>92<small>/ 100</small></span></div><p class="center muted">أداء ممتاز مقارنة بالمنشآت المشابهة</p><button class="outlined">عرض تقرير الالتزام</button></article></div></section>
-
-      <section id="settings" class="view"><div class="section-head"><div><h2>الملف الشخصي والإعدادات</h2><p>إدارة بيانات الحساب، الدور، وإعدادات الإشعارات.</p></div></div><article class="card settings-card"><div class="settings-profile"><span class="avatar large">س</span><div><h3>سارة العتيبي</h3><p>أخصائية بيئية · الرياض</p></div><button class="outlined">تعديل الملف</button></div><hr><div class="setting-row"><div><b>الإشعارات الفورية</b><p>تلقي تحديثات حالة البلاغات والمبادرات.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div><div class="setting-row"><div><b>التقارير الأسبوعية</b><p>ملخص تأثيرك البيئي كل يوم خميس.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div></article></section>
-    </main>
+<header>
+  <div class="header-title">
+    <h1>Afaq Government University — Data Governance Dashboard</h1>
+    <p>DS3205 Data Management Project • Umm Al-Qura University • NDMO &amp; NDI Compliance Tracker</p>
   </div>
-  <dialog id="report-dialog"><form method="dialog"><button class="close" value="cancel" aria-label="إغلاق">×</button><span class="eyebrow">بلاغ جديد</span><h2>لنحافظ على بيئتنا معًا</h2><p>أدخل تفاصيل البلاغ، وسيتولى فريق ECOVIA التحقق منه.</p><label>نوع البلاغ<select required><option value="">اختر النوع</option><option>نفايات متراكمة</option><option>تسرب مياه</option><option>مخلفات إنشائية</option><option>تلوث بصري</option></select></label><label>الموقع<input required placeholder="اكتب الحي أو اسم الشارع" /></label><label>وصف مختصر<textarea placeholder="صف ما لاحظته..."></textarea></label><div class="dialog-actions"><button value="cancel" class="outlined">إلغاء</button><button id="submit-report" value="default" class="primary">إرسال البلاغ</button></div></form></dialog>
-  <div id="toast" role="status">تم إرسال البلاغ بنجاح. شكرًا لمساهمتك الخضراء! 🌱</div>
-  <script src="app.js"></script>
+  <div class="badge-level">Maturity Target: Level 3 (Activation)</div>
+</header>
+
+<div class="container">
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Domains Governed</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub">
+        <span>6 / 6 Domains Assigned</span>
+        <span class="status-pill pill-green">Target Met</span>
+      </div>
+    </div>
+
+    <div class="kpi-card gold-accent">
+      <div class="kpi-label">NDMO Controls Activated</div>
+      <div class="kpi-value">8 / 8</div>
+      <div class="kpi-sub">
+        <span>Up from 1/8 Baseline</span>
+        <span class="status-pill pill-green">100% Active</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Staff Awareness Training</div>
+      <div class="kpi-value">80%</div>
+      <div class="kpi-sub">
+        <span>360 / 450 Employees</span>
+        <span class="status-pill pill-green">Target &ge; 75%</span>
+      </div>
+    </div>
+
+    <div class="kpi-card gold-accent">
+      <div class="kpi-label">Issue Resolution Rate</div>
+      <div class="kpi-value">62.5%</div>
+      <div class="kpi-sub">
+        <span>5 / 8 Closed (Avg 4.8d)</span>
+        <span class="status-pill pill-green">Target &ge; 60%</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">DGC Meetings Held</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub">
+        <span>3 / 3 Planned Sessions</span>
+        <span class="status-pill pill-green">On Schedule</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>NDI Maturity Progression (Before vs. After Activation)</h2>
+        <span>DG.MQ.1 – DG.MQ.4</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="ndiChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Data Issues Breakdown by Status &amp; Domain</h2>
+        <span>Total: 8 Logged Issues</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="issuesChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Domains Overview -->
+  <div class="panel" style="margin-bottom: 1.5rem;">
+    <div class="panel-header">
+      <h2>Official Data Owners &amp; Stewards Registry (DD-01 to DD-06)</h2>
+      <span>100% Ownership Coverage</span>
+    </div>
+    <div class="domains-grid">
+      <div class="domain-card">
+        <div class="domain-top">
+          <span class="domain-code">DD-01</span>
+          <span class="status-pill pill-green">Restricted</span>
+        </div>
+        <div class="domain-name">Student Admission &amp; Registration</div>
+        <div class="domain-meta"><strong>Owner:</strong> Head of Admission &amp; Registration<br><strong>Steward:</strong> Registration Data Specialist</div>
+      </div>
+
+      <div class="domain-card">
+        <div class="domain-top">
+          <span class="domain-code">DD-02</span>
+          <span class="status-pill pill-green">Restricted</span>
+        </div>
+        <div class="domain-name">Academic Records &amp; Grades</div>
+        <div class="domain-meta"><strong>Owner:</strong> Vice President for Academic Affairs<br><strong>Steward:</strong> Academic Records Supervisor</div>
+      </div>
+
+      <div class="domain-card">
+        <div class="domain-top">
+          <span class="domain-code">DD-03</span>
+          <span class="status-pill pill-green">Restricted</span>
+        </div>
+        <div class="domain-name">Faculty &amp; Employee Data</div>
+        <div class="domain-meta"><strong>Owner:</strong> Head of Human Resources<br><strong>Steward:</strong> HR Data Specialist</div>
+      </div>
+
+      <div class="domain-card">
+        <div class="domain-top">
+          <span class="domain-code">DD-04</span>
+          <span class="status-pill pill-green">Restricted</span>
+        </div>
+        <div class="domain-name">Financial &amp; Administrative Data</div>
+        <div class="domain-meta"><strong>Owner:</strong> Director of Finance<br><strong>Steward:</strong> Senior Financial Data Specialist</div>
+      </div>
+
+      <div class="domain-card">
+        <div class="domain-top">
+          <span class="domain-code">DD-05</span>
+          <span class="status-pill pill-amber">Restricted / Public</span>
+        </div>
+        <div class="domain-name">Research &amp; Scientific Project Data</div>
+        <div class="domain-meta"><strong>Owner:</strong> Dean of Scientific Research<br><strong>Steward:</strong> Research Data Coordinator</div>
+      </div>
+
+      <div class="domain-card">
+        <div class="domain-top">
+          <span class="domain-code">DD-06</span>
+          <span class="status-pill pill-green">Restricted</span>
+        </div>
+        <div class="domain-name">E-Learning &amp; Platform Data</div>
+        <div class="domain-meta"><strong>Owner:</strong> Dean of E-Learning<br><strong>Steward:</strong> E-Learning Platform Data Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Issue Log -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2>Live Data Issue &amp; Escalation Log</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterIssues('All', this)">All (8)</button>
+        <button class="filter-btn" onclick="filterIssues('Resolved', this)">Resolved (5)</button>
+        <button class="filter-btn" onclick="filterIssues('In Progress', this)">In Progress (2)</button>
+        <button class="filter-btn" onclick="filterIssues('Escalated', this)">Escalated (1)</button>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table id="issueTable">
+        <thead>
+          <tr>
+            <th>Issue ID</th>
+            <th>Domain</th>
+            <th>Issue Description</th>
+            <th>Assigned Steward</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Resolution / Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-status="Resolved">
+            <td><strong>ISS-01</strong></td>
+            <td>DD-01 Admission</td>
+            <td>Conflicting withdrawn student counts between Admission and Finance stipend payroll.</td>
+            <td>Registration Data Specialist</td>
+            <td>High</td>
+            <td><span class="status-pill pill-green">Resolved</span></td>
+            <td>Unified status definitions approved (DEC-02); daily sync configured.</td>
+          </tr>
+          <tr data-status="Resolved">
+            <td><strong>ISS-02</strong></td>
+            <td>DD-02 Academic</td>
+            <td>Delayed grade entry for elective courses due to unclear edit permissions.</td>
+            <td>Academic Records Supervisor</td>
+            <td>Medium</td>
+            <td><span class="status-pill pill-green">Resolved</span></td>
+            <td>Updated RBAC matrix with IT; clarified steward approval rules.</td>
+          </tr>
+          <tr data-status="In Progress">
+            <td><strong>ISS-03</strong></td>
+            <td>DD-03 HR &amp; Faculty</td>
+            <td>Duplicate records found for visiting faculty across HR and College DBs.</td>
+            <td>HR Data Specialist</td>
+            <td>High</td>
+            <td><span class="status-pill pill-amber">In Progress</span></td>
+            <td>Data cleansing script running; national ID validation enforced.</td>
+          </tr>
+          <tr data-status="Resolved">
+            <td><strong>ISS-04</strong></td>
+            <td>DD-04 Finance</td>
+            <td>Inconsistent categorization of research grant expenses across departments.</td>
+            <td>Senior Financial Data Specialist</td>
+            <td>Medium</td>
+            <td><span class="status-pill pill-green">Resolved</span></td>
+            <td>Standardized chart-of-accounts mapping table signed by owners.</td>
+          </tr>
+          <tr data-status="Escalated">
+            <td><strong>ISS-05</strong></td>
+            <td>DD-05 Research</td>
+            <td>Project abstracts with sensitive partner data uploaded without classification labels.</td>
+            <td>Research Data Coordinator</td>
+            <td>Critical</td>
+            <td><span class="status-pill pill-red">Escalated</span></td>
+            <td>Escalated to DGC (DEC-04); mandatory classification fields added.</td>
+          </tr>
+          <tr data-status="Resolved">
+            <td><strong>ISS-06</strong></td>
+            <td>DD-06 E-Learning</td>
+            <td>Course titles and codes in LMS did not match official university catalog.</td>
+            <td>E-Learning Data Admin</td>
+            <td>Low</td>
+            <td><span class="status-pill pill-green">Resolved</span></td>
+            <td>Integrated LMS course creation with central Academic Catalog API.</td>
+          </tr>
+          <tr data-status="Resolved">
+            <td><strong>ISS-07</strong></td>
+            <td>DD-01 Admission</td>
+            <td>Missing emergency contact numbers for 4% of newly admitted students.</td>
+            <td>Registration Data Specialist</td>
+            <td>Low</td>
+            <td><span class="status-pill pill-green">Resolved</span></td>
+            <td>Made field mandatory on portal; SMS campaign completed records.</td>
+          </tr>
+          <tr data-status="In Progress">
+            <td><strong>ISS-08</strong></td>
+            <td>DD-02 Academic</td>
+            <td>Legacy archived transcripts (2018–2020) lacked standardized retention tags.</td>
+            <td>Academic Records Supervisor</td>
+            <td>Medium</td>
+            <td><span class="status-pill pill-amber">In Progress</span></td>
+            <td>Metadata tagging template created; batch indexing scheduled.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Afaq Government University — Data Management Office (DMO) | DS3205 Data Governance Implementation Toolkit (2026)
+</footer>
+
+<script>
+  // NDI Maturity Chart
+  const ndiCtx = document.getElementById('ndiChart').getContext('2d');
+  new Chart(ndiCtx, {
+    type: 'bar',
+    data: {
+      labels: [
+        'DG.MQ.1 Strategy & Plan',
+        'DG.MQ.2 Policies & Guidelines',
+        'DG.MQ.3 DG Organization',
+        'DG.MQ.4 Change Management'
+      ],
+      datasets: [
+        {
+          label: 'Before Implementation (Baseline)',
+          data: [0, 1, 0, 0],
+          backgroundColor: '#CBD5E1',
+          borderRadius: 6
+        },
+        {
+          label: 'Current State (Level 3 Target)',
+          data: [3, 3, 3, 3],
+          backgroundColor: '#00665E',
+          borderRadius: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 3.5,
+          ticks: {
+            stepSize: 1,
+            callback: function(value) {
+              const levels = {0: 'Level 0 (None)', 1: 'Level 1 (Initial)', 2: 'Level 2 (Defined)', 3: 'Level 3 (Activated)'};
+              return levels[value] || '';
+            }
+          }
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+
+  // Issues Status Doughnut Chart
+  const issuesCtx = document.getElementById('issuesChart').getContext('2d');
+  new Chart(issuesCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Resolved (5)', 'In Progress (2)', 'Escalated to DGC (1)'],
+      datasets: [{
+        data: [5, 2, 1],
+        backgroundColor: ['#15803D', '#D97706', '#B91C1C'],
+        borderWidth: 2,
+        borderColor: '#FFFFFF'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+
+  // Interactive Table Filter
+  function filterIssues(status, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const rows = document.querySelectorAll('#issueTable tbody tr');
+    rows.forEach(row => {
+      if (status === 'All' || row.getAttribute('data-status') === status) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+
 </body>
 </html>
