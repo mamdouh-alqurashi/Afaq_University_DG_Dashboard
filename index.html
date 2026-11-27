@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ECOVIA | منصة الاستدامة</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#" aria-label="الصفحة الرئيسية"><span class="brand-mark">◒</span><span>ECOVIA<small>منصة الاستدامة</small></span></a>
+      <nav>
+        <button class="nav-link active" data-view="overview"><span>◫</span> لوحة التحكم</button>
+        <button class="nav-link" data-view="reports"><span>⌖</span> البلاغات البيئية</button>
+        <button class="nav-link" data-view="loop"><span>↻</span> ECOLOOP</button>
+        <button class="nav-link" data-view="initiatives"><span>✦</span> المبادرات</button>
+        <button class="nav-link" data-view="marketplace"><span>▦</span> السوق الأخضر</button>
+        <button class="nav-link" data-view="insights"><span>◔</span> التقارير والتحليلات</button>
+      </nav>
+      <div class="sidebar-bottom"><button class="nav-link" data-view="settings"><span>⚙</span> الإعدادات</button><button class="nav-link signout"><span>↪</span> تسجيل الخروج</button></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+        <div class="page-heading"><p id="eyebrow">نظرة عامة</p><h1 id="page-title">مرحبًا، سارة</h1></div>
+        <div class="top-actions"><button class="icon-button" id="notification" aria-label="الإشعارات">♧<i></i></button><button class="profile" data-view="settings"><span class="avatar">س</span><span><b>سارة العتيبي</b><small>أخصائية بيئية</small></span><em>⌄</em></button></div>
+      </header>
+
+      <section id="overview" class="view active">
+        <div class="hero"><div><span class="eyebrow">أثرُك هذا الشهر</span><h2>نصنع فرقًا أخضر، معًا.</h2><p>تابعي أثر مساهماتك وتقدّم مجتمعك نحو بيئة أنظف.</p><button class="primary" data-view="reports">إضافة بلاغ <span>←</span></button></div><div class="hero-orbit"><div class="ring ring-1"></div><div class="ring ring-2"></div><div class="earth">♻</div><span class="leaf leaf-a">●</span><span class="leaf leaf-b">●</span></div></div>
+        <section class="metrics" aria-label="إحصاءات الأداء">
+          <article><span class="metric-icon mint">♻</span><div><strong>1,248 كجم</strong><small>نفايات تم تحويلها</small><b class="up">↑ 12.5%</b></div></article>
+          <article><span class="metric-icon blue">◉</span><div><strong>86%</strong><small>معدل إتمام البلاغات</small><b class="up">↑ 4.2%</b></div></article>
+          <article><span class="metric-icon amber">✦</span><div><strong>3,640</strong><small>نقاط الأثر المكتسبة</small><b class="up">↑ 18.0%</b></div></article>
+          <article><span class="metric-icon violet">♧</span><div><strong>27</strong><small>مبادرات نشطة</small><b class="neutral">هذا الشهر</b></div></article>
+        </section>
+        <section class="dashboard-grid">
+          <article class="card chart-card"><div class="card-title"><div><h3>أداء تحويل النفايات</h3><p>آخر 6 أشهر</p></div><button class="select">2026 ⌄</button></div><div class="chart"><div class="bars"><i style="height:37%"></i><i style="height:49%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:84%"></i></div><div class="chart-labels"><span>أبريل</span><span>مايو</span><span>يونيو</span><span>يوليو</span><span>أغسطس</span><span>سبتمبر</span></div></div><div class="chart-key"><span><i class="key-dot"></i> الكمية المحوّلة (كجم)</span><b>+24% مقارنة بالفترة السابقة</b></div></article>
+          <article class="card impact"><div class="card-title"><div><h3>بصمتك الإيجابية</h3><p>أثر مساهماتك منذ الانضمام</p></div></div><div class="impact-content"><div class="impact-ring"><span>78<small>%</small></span></div><div><p><b>أنتِ ضمن أفضل 22%</b><br>من أفراد مجتمع ECOVIA</p><ul><li>خفض 680 كجم من الانبعاثات</li><li>مكافئ لزراعة 31 شجرة</li></ul></div></div></article>
+          <article class="card activity"><div class="card-title"><div><h3>آخر النشاطات</h3><p>تابعي حالة مساهماتك</p></div><button class="text-btn" data-view="reports">عرض الكل</button></div><div class="activity-item"><span class="activity-icon">♻</span><div><b>تم استلام بلاغك</b><p>نفايات بلاستيكية - حي النخيل</p></div><time>منذ ساعتين</time></div><div class="activity-item"><span class="activity-icon blue">✦</span><div><b>اكتسبتِ 120 نقطة</b><p>للمشاركة في مبادرة شواطئنا أنظف</p></div><time>أمس</time></div><div class="activity-item"><span class="activity-icon amber">◎</span><div><b>تمت معالجة بلاغك</b><p>مخلفات إنشائية - طريق المطار</p></div><time>منذ 3 أيام</time></div></article>
+          <article class="card map-card"><div class="card-title"><div><h3>خريطة الأثر</h3><p>البلاغات والمبادرات حولك</p></div><button class="text-btn" data-view="reports">استكشاف الخريطة</button></div><div class="fake-map"><span class="pin p1">●</span><span class="pin p2">●</span><span class="pin p3">●</span><span class="pin p4">●</span><div class="map-label">الرياض <small>8 نشاطات قريبة منك</small></div></div></article>
+        </section>
+      </section>
+
+      <section id="reports" class="view"><div class="section-head"><div><h2>البلاغات البيئية</h2><p>سجّل بلاغًا وتابع رحلة معالجته بشفافية.</p></div><button class="primary" id="open-report">+ بلاغ جديد</button></div><div class="report-layout"><article class="card filters"><h3>حالة البلاغات</h3><button class="filter active">الكل <b>12</b></button><button class="filter">قيد المراجعة <b>3</b></button><button class="filter">قيد المعالجة <b>4</b></button><button class="filter">مكتمل <b>5</b></button></article><article class="card report-table"><div class="table-row table-head"><span>رقم البلاغ</span><span>النوع والموقع</span><span>الحالة</span><span>التاريخ</span></div><div class="table-row"><span>#EV-2048</span><span><b>نفايات بلاستيكية</b><small>حي النخيل، الرياض</small></span><span class="status progress">قيد المعالجة</span><span>19 سبتمبر</span></div><div class="table-row"><span>#EV-2031</span><span><b>مخلفات إنشائية</b><small>طريق المطار، الرياض</small></span><span class="status review">قيد المراجعة</span><span>17 سبتمبر</span></div><div class="table-row"><span>#EV-2017</span><span><b>تسرب مياه</b><small>حي الندى، الرياض</small></span><span class="status done">مكتمل</span><span>12 سبتمبر</span></div><div class="table-row"><span>#EV-1995</span><span><b>حاوية ممتلئة</b><small>حي الصحافة، الرياض</small></span><span class="status done">مكتمل</span><span>08 سبتمبر</span></div></article></div></section>
+
+      <section id="loop" class="view"><div class="section-head"><div><h2>دورة ECOLOOP</h2><p>رحلة موثقة لتحويل المخلفات إلى قيمة مستدامة.</p></div></div><div class="loop-steps"><article class="loop-step active"><span>01</span><b>التوليد والفرز</b><p>تصنيف النفايات عند المصدر</p></article><i>←</i><article class="loop-step active"><span>02</span><b>الجمع والنقل</b><p>تجميع ذكي وتتبع مباشر</p></article><i>←</i><article class="loop-step active"><span>03</span><b>المعالجة</b><p>فرز وإعادة تدوير</p></article><i>←</i><article class="loop-step"><span>04</span><b>القيمة الجديدة</b><p>موارد ومنتجات مستدامة</p></article></div><div class="card material-flow"><div><span class="eyebrow">دفعة قيد التتبع</span><h3>بلاستيك قابل لإعادة التدوير</h3><p>دفعة #PL-8291 · 240 كجم</p><div class="progress-line"><i></i></div><small>تم الوصول إلى مرحلة المعالجة</small></div><div class="flow-stats"><span><b>98%</b> نسبة الفرز</span><span><b>120 كجم</b> أُعيد تدويره</span></div></div></section>
+
+      <section id="initiatives" class="view"><div class="section-head"><div><h2>المبادرات المجتمعية</h2><p>ساهم في برامج تصنع أثرًا بيئيًا ملموسًا.</p></div><button class="primary">+ إنشاء مبادرة</button></div><div class="initiative-grid"><article class="initiative-card sea"><span>◌</span><small>تنظيف الشواطئ</small><h3>شواطئنا أنظف</h3><p>معًا للحفاظ على الشواطئ نظيفة وآمنة.</p><div><b>1,280 مشاركًا</b><button>انضم الآن</button></div></article><article class="initiative-card forest"><span>♧</span><small>تشجير المدن</small><h3>مليون شجرة</h3><p>لنجعل مدننا أكثر خضرة واستدامة.</p><div><b>846 مشاركًا</b><button>انضم الآن</button></div></article><article class="initiative-card sun"><span>☀</span><small>توعية مدرسية</small><h3>مدرستي خضراء</h3><p>نغرس الوعي البيئي في جيل المستقبل.</p><div><b>52 مدرسة</b><button>التفاصيل</button></div></article></div></section>
+
+      <section id="marketplace" class="view"><div class="section-head"><div><h2>السوق الأخضر</h2><p>فرص موثوقة للمواد المعاد تدويرها والخدمات البيئية.</p></div><button class="primary">+ إضافة عرض</button></div><div class="market-grid"><article class="card product"><span class="product-image">♻</span><small>مواد معاد تدويرها</small><h3>حبيبات بلاستيك PET</h3><p>الكمية المتاحة: 2.5 طن</p><div><b>1,850 ر.س/طن</b><button>طلب عرض</button></div></article><article class="card product"><span class="product-image paper">▤</span><small>مواد معاد تدويرها</small><h3>ورق وكرتون مكبوس</h3><p>الكمية المتاحة: 1.8 طن</p><div><b>460 ر.س/طن</b><button>طلب عرض</button></div></article><article class="card product"><span class="product-image metal">◈</span><small>خدمات بيئية</small><h3>خدمة جمع وفرز</h3><p>متاحة للمنشآت في الرياض</p><div><b>ابتداءً من 300 ر.س</b><button>تواصل</button></div></article></div></section>
+
+      <section id="insights" class="view"><div class="section-head"><div><h2>التقارير والتحليلات</h2><p>بيانات عملية لقرارات بيئية أدق.</p></div><button class="primary">تصدير التقرير ↓</button></div><div class="insight-grid"><article class="card"><h3>توزيع المواد</h3><div class="donut"><b>1,248<small>كجم</small></b></div><div class="legend"><span><i class="l1"></i> بلاستيك 46%</span><span><i class="l2"></i> ورق 28%</span><span><i class="l3"></i> معادن 16%</span><span><i class="l4"></i> أخرى 10%</span></div></article><article class="card"><h3>مؤشر الالتزام التشغيلي</h3><div class="score"><span>92<small>/ 100</small></span></div><p class="center muted">أداء ممتاز مقارنة بالمنشآت المشابهة</p><button class="outlined">عرض تقرير الالتزام</button></article></div></section>
+
+      <section id="settings" class="view"><div class="section-head"><div><h2>الملف الشخصي والإعدادات</h2><p>إدارة بيانات الحساب، الدور، وإعدادات الإشعارات.</p></div></div><article class="card settings-card"><div class="settings-profile"><span class="avatar large">س</span><div><h3>سارة العتيبي</h3><p>أخصائية بيئية · الرياض</p></div><button class="outlined">تعديل الملف</button></div><hr><div class="setting-row"><div><b>الإشعارات الفورية</b><p>تلقي تحديثات حالة البلاغات والمبادرات.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div><div class="setting-row"><div><b>التقارير الأسبوعية</b><p>ملخص تأثيرك البيئي كل يوم خميس.</p></div><label class="switch"><input type="checkbox" checked><i></i></label></div></article></section>
+    </main>
+  </div>
+  <dialog id="report-dialog"><form method="dialog"><button class="close" value="cancel" aria-label="إغلاق">×</button><span class="eyebrow">بلاغ جديد</span><h2>لنحافظ على بيئتنا معًا</h2><p>أدخل تفاصيل البلاغ، وسيتولى فريق ECOVIA التحقق منه.</p><label>نوع البلاغ<select required><option value="">اختر النوع</option><option>نفايات متراكمة</option><option>تسرب مياه</option><option>مخلفات إنشائية</option><option>تلوث بصري</option></select></label><label>الموقع<input required placeholder="اكتب الحي أو اسم الشارع" /></label><label>وصف مختصر<textarea placeholder="صف ما لاحظته..."></textarea></label><div class="dialog-actions"><button value="cancel" class="outlined">إلغاء</button><button id="submit-report" value="default" class="primary">إرسال البلاغ</button></div></form></dialog>
+  <div id="toast" role="status">تم إرسال البلاغ بنجاح. شكرًا لمساهمتك الخضراء! 🌱</div>
+  <script src="app.js"></script>
+</body>
+</html>
